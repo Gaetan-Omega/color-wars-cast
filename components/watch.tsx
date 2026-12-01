@@ -31,7 +31,7 @@ export function Watch({ game, aiConfigured }: Props) {
 
   return (
     <div className="flex flex-col gap-3 lg:min-h-0 lg:flex-1">
-      <div className="mx-auto w-full shrink-0 lg:max-w-[calc((100dvh_-_33rem)*1.05)]">
+      <div className="mx-auto w-full shrink-0 lg:max-w-[max(24rem,calc((100dvh_-_27rem)*1.05))]">
         <Player
           game={game}
           onChange={setState}

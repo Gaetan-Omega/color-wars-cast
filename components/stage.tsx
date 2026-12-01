@@ -46,37 +46,19 @@ export function Stage({
     });
   }
 
-  const rail = (start: number, end: number) => {
-    const list = (clone: boolean) => (
-      <div
-        className={
-          clone
-            ? "hidden flex-col gap-3 pb-3 lg:flex"
-            : "grid grid-cols-3 gap-3 pb-3 lg:flex lg:flex-col"
-        }
-        aria-hidden={clone || undefined}
-      >
-        {tiles.slice(start, end).map((tile, k) => (
-          <MiniTile
-            key={tile.id}
-            tile={tile}
-            offset={(start + k) * 7}
-            loading={loadingId === tile.id}
-            onSelect={() => select(start + k)}
-            tabbable={!clone}
-          />
-        ))}
-      </div>
-    );
-    return (
-      <div className="relative overflow-hidden lg:min-h-0">
-        <div className="rail-down">
-          {list(false)}
-          {list(true)}
-        </div>
-      </div>
-    );
-  };
+  const rail = (start: number, end: number) => (
+    <div className="grid grid-cols-3 gap-3 lg:flex lg:min-h-0 lg:flex-col lg:overflow-y-auto lg:scroll-smooth lg:pr-1 lg:[scrollbar-width:thin]">
+      {tiles.slice(start, end).map((tile, k) => (
+        <MiniTile
+          key={tile.id}
+          tile={tile}
+          offset={(start + k) * 7}
+          loading={loadingId === tile.id}
+          onSelect={() => select(start + k)}
+        />
+      ))}
+    </div>
+  );
 
   const slide =
     from === "left"
