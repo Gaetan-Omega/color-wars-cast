@@ -1,19 +1,21 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Board } from "@/components/board";
+import type { TileData } from "@/lib/cast/tiles";
 
-export type TileData = {
-  id: string;
-  red: string;
-  blue: string;
-  /** A few boards from the game, in order, with each side's squares. */
-  frames: { board: string; red: number; blue: number }[];
-};
-
-/** A small silent preview of another game. It loops; click to watch it. */
-export function MiniTile({ tile, offset }: { tile: TileData; offset: number }) {
+/** A small silent preview of another game. It loops; click to bring it to the middle. */
+export function MiniTile({
+  tile,
+  offset,
+  loading,
+  onSelect,
+}: {
+  tile: TileData;
+  offset: number;
+  loading: boolean;
+  onSelect: () => void;
+}) {
   const [i, setI] = useState(offset % tile.frames.length);
   useEffect(() => {
     const timer = setInterval(
@@ -22,11 +24,13 @@ export function MiniTile({ tile, offset }: { tile: TileData; offset: number }) {
     );
     return () => clearInterval(timer);
   }, [tile.frames.length]);
-  const f = tile.frames[i];
+  const f = tile.frames[i % tile.frames.length];
   return (
-    <Link
-      href={`/watch/${tile.id}`}
-      className="group relative block overflow-hidden rounded-lg border bg-card transition hover:border-foreground/60"
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-label={`Watch ${tile.red} vs ${tile.blue}`}
+      className={`relative block w-full overflow-hidden rounded-lg border bg-card text-left transition hover:border-foreground/60 ${loading ? "animate-pulse opacity-60" : ""}`}
     >
       <span className="absolute left-1.5 top-1.5 z-10 rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
         Live
@@ -40,6 +44,6 @@ export function MiniTile({ tile, offset }: { tile: TileData; offset: number }) {
           {f.blue} {tile.blue}
         </span>
       </div>
-    </Link>
+    </button>
   );
 }

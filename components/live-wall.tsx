@@ -1,43 +1,35 @@
-import { MiniTile, type TileData } from "@/components/mini-tile";
+import { Stage } from "@/components/stage";
+import { isAiConfigured } from "@/lib/ai/call";
 import { listGames, loadGame } from "@/lib/cast/game";
+import { tileOf } from "@/lib/cast/tiles";
 
 const TILES = 6;
-const FRAMES = 30;
 
-/** Six other games as small silent tiles, like a stream's side screens. */
+/** Loads the main game and six others on the server, then hands them to the Stage. */
 export async function LiveWall({
   params,
-  side,
 }: {
   params: Promise<{ id: string }>;
-  side: "left" | "right";
 }) {
   const { id } = await params;
   const games = listGames();
+  const initial = await loadGame(id);
   const at = Math.max(
     0,
-    games.findIndex((g) => g.id === id),
+    games.findIndex((g) => g.id === initial.id),
   );
-  // The next six games after this one; left gets the 1st, 3rd, 5th.
   const picks = Array.from(
     { length: TILES },
     (_, k) => games[(at + 1 + k) % games.length],
-  ).filter((_, k) => (side === "left" ? k % 2 === 0 : k % 2 === 1));
-  const tiles: TileData[] = await Promise.all(
-    picks.map(async (g) => {
-      const game = await loadGame(g.id);
-      const step = Math.max(1, Math.floor(game.turns.length / FRAMES));
-      const frames = game.turns
-        .filter((_, n) => n % step === 0)
-        .map((t) => ({ board: t.board, red: t.red, blue: t.blue }));
-      return { id: g.id, red: game.red, blue: game.blue, frames };
-    }),
+  );
+  const initialTiles = await Promise.all(
+    picks.map(async (g) => tileOf(await loadGame(g.id))),
   );
   return (
-    <>
-      {tiles.map((tile, k) => (
-        <MiniTile key={tile.id} tile={tile} offset={k * 7} />
-      ))}
-    </>
+    <Stage
+      initial={initial}
+      initialTiles={initialTiles}
+      aiConfigured={isAiConfigured()}
+    />
   );
 }

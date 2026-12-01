@@ -81,3 +81,37 @@
       sans-serif;
   }
 }
+
+/* A tile slides into the middle of the stage. */
+@keyframes stage-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-35%) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stage-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(35%) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stage-in-left {
+  animation: stage-in-left 0.45s ease-out;
+}
+.stage-in-right {
+  animation: stage-in-right 0.45s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-in-left,
+  .stage-in-right {
+    animation: none;
+  }
+}
