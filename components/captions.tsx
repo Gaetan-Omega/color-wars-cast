@@ -30,7 +30,7 @@ export function Captions({
   const list = useRef<HTMLOListElement>(null);
   // Keep the newest line in view.
   useEffect(() => {
-    list.current?.scrollTo({ top: list.current.scrollHeight });
+    if (list.current) list.current.scrollTop = list.current.scrollHeight;
   }, [reached.length]);
 
   return (

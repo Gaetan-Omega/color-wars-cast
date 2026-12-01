@@ -35,9 +35,14 @@ export function MiniTile({
       aria-label={`Watch ${tile.red} vs ${tile.blue}`}
       className={`relative block w-full overflow-hidden rounded-lg border bg-card text-left transition hover:border-foreground/60 ${loading ? "animate-pulse opacity-60" : ""}`}
     >
-      <span className="absolute left-1.5 top-1.5 z-10 rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
-        Live
-      </span>
+      <div className="flex items-center gap-1.5 px-2 pt-1.5 text-xs font-bold">
+        <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
+          Live
+        </span>
+        <span className="truncate text-red-team-soft">{tile.red}</span>
+        <span aria-hidden>⚔️</span>
+        <span className="truncate text-blue-team-soft">{tile.blue}</span>
+      </div>
       <Board board={f.board} label={`${tile.red} vs ${tile.blue}`} />
       <div className="flex items-center justify-between gap-1 px-2 py-1 text-xs">
         <span className="truncate text-red-team-soft">
