@@ -31,7 +31,7 @@ export function Watch({ game, aiConfigured }: Props) {
 
   return (
     <div className="flex flex-col gap-3 lg:min-h-0 lg:flex-1">
-      <div className="mx-auto w-full shrink-0 lg:max-w-[max(24rem,calc((100dvh_-_27rem)*1.05))]">
+      <div className="mx-auto w-full shrink-0 lg:max-w-[max(16rem,calc((100dvh_-_15rem)*0.55))]">
         <Player
           game={game}
           onChange={setState}
@@ -40,7 +40,7 @@ export function Watch({ game, aiConfigured }: Props) {
           ready={ready}
         />
       </div>
-      <div className="flex flex-col gap-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+      <div className="flex flex-col gap-3 lg:min-h-0 lg:flex-1 lg:overflow-hidden lg:[&>div]:min-h-0 lg:[&>div]:flex-1">
         {aiConfigured ? (
           <LiveCommentator
             game={game}

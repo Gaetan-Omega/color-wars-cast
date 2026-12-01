@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { CommentaryLine } from "@/lib/cast/types";
 
 /** The lines playback has reached so far, in turn order. */
@@ -26,22 +27,30 @@ export function Captions({
 }) {
   const reached = reachedLines(lines, turn).filter((l) => l.line.trim());
   const current = reached.at(-1);
+  const list = useRef<HTMLOListElement>(null);
+  // Keep the newest line in view.
+  useEffect(() => {
+    list.current?.scrollTo({ top: list.current.scrollHeight });
+  }, [reached.length]);
 
   return (
-    <section aria-label="Commentary" className="flex flex-col gap-3">
-      <div className="rounded-xl border bg-card p-4">
+    <section
+      aria-label="Commentary"
+      className="flex flex-col gap-2 lg:min-h-0 lg:flex-1"
+    >
+      <div className="shrink-0 rounded-xl border bg-card p-3 lg:sr-only">
         <p className="mb-1 text-xs font-semibold tracking-widest text-amber uppercase">
           {current ? `Turn ${current.turn}` : "Commentary"}
         </p>
         <p
           data-testid="caption"
           aria-live="polite"
-          className="min-h-14 text-lg leading-snug font-semibold text-balance"
+          className="min-h-10 text-base leading-snug font-semibold text-balance"
         >
           {current ? current.line : waiting}
         </p>
       </div>
-      <div className="rounded-xl border bg-card/60 p-4">
+      <div className="flex flex-col rounded-xl border bg-card/60 p-3 lg:min-h-0 lg:flex-1">
         <h2 className="mb-2 text-xs font-semibold tracking-widest text-muted-foreground uppercase">
           Transcript
         </h2>
@@ -49,8 +58,9 @@ export function Captions({
           <p className="text-sm text-muted-foreground">Nothing said yet.</p>
         ) : (
           <ol
+            ref={list}
             data-testid="transcript"
-            className="flex max-h-64 flex-col gap-2 overflow-y-auto text-sm"
+            className="flex max-h-64 flex-col gap-2 overflow-y-auto text-sm lg:max-h-none lg:min-h-0 lg:flex-1"
           >
             {reached.map((line, i) => (
               <li key={i} className="flex gap-3">
