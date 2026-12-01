@@ -31,13 +31,15 @@ export function Watch({ game, aiConfigured }: Props) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Player
-        game={game}
-        onChange={setState}
-        onSeek={onSeek}
-        moments={moments}
-        ready={ready}
-      />
+      <div className="sticky top-2 z-20 mx-auto w-full max-w-[calc((100dvh_-_22rem)*1.05)] bg-background pb-2">
+        <Player
+          game={game}
+          onChange={setState}
+          onSeek={onSeek}
+          moments={moments}
+          ready={ready}
+        />
+      </div>
       <div className="flex flex-col gap-3">
         {aiConfigured ? (
           <LiveCommentator
