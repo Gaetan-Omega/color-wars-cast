@@ -8,7 +8,7 @@ Read the [cost optimization Academy page](https://langfuse.com/academy/experimen
 Always present the cost optimization opportunities in a table with these columns:
 
 | Opportunity | Explanation and why it works | Estimated savings at analyzed volume | Implementation effort | Risk to output quality |
-|---|---|---:|---|---|
+| ----------- | ---------------------------- | -----------------------------------: | --------------------- | ---------------------- |
 
 For every opportunity, explain what would change and why that change should reduce cost. Link to the relevant [Academy guidance](https://langfuse.com/academy/experiments/cost-optimization) when it supports the explanation.
 
