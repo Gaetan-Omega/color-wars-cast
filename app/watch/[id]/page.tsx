@@ -9,10 +9,10 @@ export default function WatchPage({ params }: PageProps<"/watch/[id]">) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col gap-4 px-4 py-6">
+      <main className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col gap-2 px-4 py-3 lg:h-[calc(100dvh-4rem)] lg:flex-none lg:overflow-hidden">
         <Link
           href="/"
-          className="text-sm text-muted-foreground hover:text-foreground"
+          className="text-sm text-muted-foreground hover:text-foreground lg:hidden"
         >
           ← All games
         </Link>

@@ -10,11 +10,13 @@ export function MiniTile({
   offset,
   loading,
   onSelect,
+  tabbable = true,
 }: {
   tile: TileData;
   offset: number;
   loading: boolean;
   onSelect: () => void;
+  tabbable?: boolean;
 }) {
   const [i, setI] = useState(offset % tile.frames.length);
   useEffect(() => {
@@ -29,6 +31,7 @@ export function MiniTile({
     <button
       type="button"
       onClick={onSelect}
+      tabIndex={tabbable ? 0 : -1}
       aria-label={`Watch ${tile.red} vs ${tile.blue}`}
       className={`relative block w-full overflow-hidden rounded-lg border bg-card text-left transition hover:border-foreground/60 ${loading ? "animate-pulse opacity-60" : ""}`}
     >

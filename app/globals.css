@@ -115,3 +115,26 @@
     animation: none;
   }
 }
+
+/* The side tiles slide from top to bottom, forever. Hover to pause. */
+@keyframes rail-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1024px) {
+  .rail-down {
+    animation: rail-down 90s linear infinite;
+  }
+  .rail-down:hover {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-down {
+    animation: none !important;
+  }
+}

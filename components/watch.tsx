@@ -30,8 +30,8 @@ export function Watch({ game, aiConfigured }: Props) {
   const onReady = useCallback(() => setReady(true), []);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="sticky top-2 z-20 mx-auto w-full max-w-[calc((100dvh_-_22rem)*1.05)] bg-background pb-2">
+    <div className="flex flex-col gap-3 lg:min-h-0 lg:flex-1">
+      <div className="mx-auto w-full shrink-0 lg:max-w-[calc((100dvh_-_33rem)*1.05)]">
         <Player
           game={game}
           onChange={setState}
@@ -40,7 +40,7 @@ export function Watch({ game, aiConfigured }: Props) {
           ready={ready}
         />
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
         {aiConfigured ? (
           <LiveCommentator
             game={game}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { MiniTile } from "@/components/mini-tile";
 import { Watch } from "@/components/watch";
@@ -45,18 +46,37 @@ export function Stage({
     });
   }
 
-  const column = (start: number, end: number) =>
-    tiles
-      .slice(start, end)
-      .map((tile, k) => (
-        <MiniTile
-          key={tile.id}
-          tile={tile}
-          offset={(start + k) * 7}
-          loading={loadingId === tile.id}
-          onSelect={() => select(start + k)}
-        />
-      ));
+  const rail = (start: number, end: number) => {
+    const list = (clone: boolean) => (
+      <div
+        className={
+          clone
+            ? "hidden flex-col gap-3 pb-3 lg:flex"
+            : "grid grid-cols-3 gap-3 pb-3 lg:flex lg:flex-col"
+        }
+        aria-hidden={clone || undefined}
+      >
+        {tiles.slice(start, end).map((tile, k) => (
+          <MiniTile
+            key={tile.id}
+            tile={tile}
+            offset={(start + k) * 7}
+            loading={loadingId === tile.id}
+            onSelect={() => select(start + k)}
+            tabbable={!clone}
+          />
+        ))}
+      </div>
+    );
+    return (
+      <div className="relative overflow-hidden lg:min-h-0">
+        <div className="rail-down">
+          {list(false)}
+          {list(true)}
+        </div>
+      </div>
+    );
+  };
 
   const slide =
     from === "left"
@@ -66,23 +86,29 @@ export function Stage({
         : "";
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)]">
-      <div className="order-2 grid grid-cols-3 gap-3 lg:order-1 lg:grid-cols-1 lg:content-start">
-        {column(0, 3)}
+    <div className="grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)]">
+      <div className="order-2 flex flex-col lg:order-1 lg:min-h-0">
+        {rail(0, 5)}
       </div>
       <div
         key={game.id}
-        className={`order-1 flex min-w-0 flex-col gap-4 lg:order-2 ${slide}`}
+        className={`order-1 flex min-w-0 flex-col gap-2 lg:order-2 lg:min-h-0 ${slide}`}
       >
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-black">
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <Link
+            href="/"
+            className="hidden text-xs text-muted-foreground hover:text-foreground lg:inline"
+          >
+            ← All games
+          </Link>
+          <h1 className="text-xl font-black">
             <span className="text-red-team-soft">{game.red}</span>{" "}
             <span className="text-base font-normal text-muted-foreground">
               vs
             </span>{" "}
             <span className="text-blue-team-soft">{game.blue}</span>
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {resultText(summarize(game))} · {game.turns.length} turns
             {game.sample &&
               " · That game was not found, so this is the first game."}
@@ -90,9 +116,7 @@ export function Stage({
         </div>
         <Watch game={game} aiConfigured={aiConfigured} />
       </div>
-      <div className="order-3 grid grid-cols-3 gap-3 lg:grid-cols-1 lg:content-start">
-        {column(3, 6)}
-      </div>
+      <div className="order-3 flex flex-col lg:min-h-0">{rail(5, 10)}</div>
     </div>
   );
 }

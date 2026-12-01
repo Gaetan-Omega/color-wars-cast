@@ -3,7 +3,7 @@ import { isAiConfigured } from "@/lib/ai/call";
 import { listGames, loadGame } from "@/lib/cast/game";
 import { tileOf } from "@/lib/cast/tiles";
 
-const TILES = 6;
+const TILES = 10;
 
 /** Loads the main game and six others on the server, then hands them to the Stage. */
 export async function LiveWall({
